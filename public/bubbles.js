@@ -1,4 +1,4 @@
-/* bubbles.js — a five-year-old, a toy laptop, and a tiny animation engine.
+/* bubbles.js — an almost-six-year-old, a laptop, and a tiny animation engine.
  * Everything is plain DOM + SVG driven by one requestAnimationFrame loop.
  */
 (() => {
