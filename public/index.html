@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bub.js — a five-year-old astronaut-in-training who codes</title>
+  <meta name="description" content="Meet Bubbles: five and a half years old, wears a NASA cap, and writes JavaScript on a toy laptop between rocket launches and bubble breaks.">
+  <meta name="theme-color" content="#FBF3E4">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=Grandstander:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/bubbles.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand reveal">
+      <p class="eyebrow">junior developer &middot; future astronaut</p>
+      <h1>bub<span>.js</span></h1>
+      <p class="lede">Five and a half years old (the half is important). NASA cap. Bubbles skips around the playroom, blasts off in rocket boots, asks &ldquo;how far is the moon?&rdquo; about once a minute, and writes real-ish programs on a toy laptop. Some of them actually run.</p>
+    </div>
+    <dl class="stats reveal" style="--d:.15s">
+      <div><dt>lines shipped</dt><dd id="stat-lines">1024</dd></div>
+      <div><dt>rocket launches</dt><dd id="stat-launches">0</dd></div>
+      <div><dt>bubbles popped</dt><dd id="stat-pops">0</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="playroom reveal" style="--d:.25s" aria-label="Bubbles' playroom">
+      <div class="stage" id="stage">
+        <svg id="scene" class="scene" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="scene-title">
+          <title id="scene-title">A cartoon five-year-old in a NASA cap skips around a playroom, typing on a toy laptop, blowing bubbles and flying around in rocket boots.</title>
+          <defs>
+            <pattern id="wallpaper" width="120" height="120" patternUnits="userSpaceOnUse">
+              <g fill="#FFFDF6">
+                <circle cx="14" cy="22" r="1.6" opacity=".7"/>
+                <circle cx="70" cy="12" r="1" opacity=".5"/>
+                <circle cx="100" cy="64" r="1.8" opacity=".8"/>
+                <circle cx="40" cy="82" r="1.2" opacity=".55"/>
+                <circle cx="86" cy="104" r="1" opacity=".45"/>
+                <circle cx="24" cy="110" r=".9" opacity=".6"/>
+              </g>
+              <path d="M58 46 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5Z" fill="#F2B33D" opacity=".55"/>
+            </pattern>
+            <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+            </filter>
+            <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="12"/>
+            </filter>
+            <!-- bites out of the cookie, in #arm-r's coordinates -->
+            <mask id="bites" maskUnits="userSpaceOnUse" x="0" y="-170" width="70" height="70">
+              <rect x="0" y="-170" width="70" height="70" fill="#fff"/>
+              <circle class="bite" cx="28" cy="-141" r="6.5" fill="#000" opacity="0"/>
+              <circle class="bite" cx="34" cy="-144" r="6.5" fill="#000" opacity="0"/>
+              <circle class="bite" cx="23" cy="-136" r="6.5" fill="#000" opacity="0"/>
+            </mask>
+          </defs>
+
+          <!-- wall: outer space -->
+          <rect width="1000" height="470" fill="#221D45"/>
+          <rect width="1000" height="470" fill="url(#wallpaper)"/>
+          <g fill="#FFFDF6">
+            <path class="twinkle" d="M60 360 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z"/>
+            <path class="twinkle" style="animation-delay:-1.1s" d="M690 300 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+            <path class="twinkle" style="animation-delay:-2.3s" d="M470 40 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z"/>
+            <path class="twinkle" style="animation-delay:-.6s" d="M960 70 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+          </g>
+          <!-- constellations, placed from real star positions -->
+          <g stroke="#FFFDF6" stroke-width="1.5" stroke-dasharray="4 5" opacity=".35" fill="none">
+            <!-- big dipper: handle Alkaid-Mizar-Alioth-Megrez, bowl Megrez-Dubhe-Merak-Phecda -->
+            <path d="M612 256 L634 220 L662 213 L698 206 L764 175 L766 210 L718 227 L698 206"/>
+            <!-- orion: shoulders, belt, feet -->
+            <path d="M112 165 L164 172 M112 165 L137 230 M164 172 L153 219 M137 230 L145 225 L153 219 M137 230 L125 284 M153 219 L183 274 M125 284 L183 274"/>
+          </g>
+          <g fill="#FFFDF6">
+            <circle cx="612" cy="256" r="3"/><circle cx="634" cy="220" r="3.5"/><circle cx="662" cy="213" r="3.5"/>
+            <circle cx="698" cy="206" r="2.5"/><circle cx="764" cy="175" r="4"/><circle cx="766" cy="210" r="3.5"/><circle cx="718" cy="227" r="3"/>
+            <circle cx="112" cy="165" r="4.5" fill="#F4A6A0"/><circle cx="164" cy="172" r="3.5"/>
+            <circle cx="137" cy="230" r="3"/><circle cx="145" cy="225" r="3"/><circle cx="153" cy="219" r="3"/>
+            <circle cx="125" cy="284" r="3"/><circle cx="183" cy="274" r="4.5" fill="#9CC9E6"/>
+          </g>
+          <!-- shooting star -->
+          <path d="M300 300 l-90 34" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+          <circle cx="300" cy="300" r="3.5" fill="#FFFDF6"/>
+
+          <!-- crayon doodles -->
+          <g filter="url(#crayon)">
+            <text x="64" y="104" class="doodle" transform="rotate(-6 64 104)">helo, space!</text>
+            <path d="M70 124 q60 -14 120 0 t120 -2" stroke="#E5553B" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+            <g transform="translate(560 92)" stroke="#F2B33D" stroke-width="5" stroke-linecap="round" fill="none">
+              <circle r="30"/>
+              <path d="M0 -44 v-14 M0 44 v14 M-44 0 h-14 M44 0 h14 M31 31 l10 10 M-31 -31 l-10 -10 M31 -31 l10 -10 M-31 31 l-10 10"/>
+              <path d="M-10 -4 v2 M10 -4 v2 M-10 10 q10 8 20 0" stroke="#FFFDF6" stroke-width="3.5"/>
+            </g>
+            <g transform="translate(380 200) rotate(-6)" stroke="#9CC9E6" stroke-width="3.5" fill="none" stroke-linecap="round">
+              <path d="M-14 12 L-26 46 M14 12 L26 46" stroke="#F2B33D" stroke-dasharray="5 6" opacity=".7"/>
+              <path d="M-4 -21 l-5 -9 M4 -21 l5 -9" stroke="#8FD3C7" stroke-width="3"/>
+              <circle cx="-9" cy="-31" r="2.5" fill="#8FD3C7" stroke="none"/><circle cx="9" cy="-31" r="2.5" fill="#8FD3C7" stroke="none"/>
+              <circle cy="-13" r="9" fill="#8FD3C7" stroke="#8FD3C7"/>
+              <circle cx="-3.5" cy="-14" r="2" fill="#2B2340" stroke="none"/><circle cx="3.5" cy="-14" r="2" fill="#2B2340" stroke="none"/>
+              <path d="M-20 -6 a20 20 0 0 1 40 0" fill="#9CC9E6" fill-opacity=".2"/>
+              <ellipse rx="46" ry="12" fill="#5B5178" fill-opacity=".6"/>
+              <circle cx="-26" cy="2" r="3" fill="#F2B33D" stroke="none"/><circle cy="4" r="3" fill="#F2B33D" stroke="none"/><circle cx="26" cy="2" r="3" fill="#F2B33D" stroke="none"/>
+            </g>
+            <text x="330" y="270" class="doodle-sm" transform="rotate(-4 330 270)">my alien :)</text>
+            <g transform="translate(860 150) rotate(-12)" stroke="#2A9D8F" stroke-width="4" fill="none" stroke-linecap="round">
+              <circle r="26" fill="#F4A6A0" fill-opacity=".45"/>
+              <ellipse rx="48" ry="12"/>
+              <path d="M-8 -10 a5 5 0 1 0 1 0 M10 6 a3 3 0 1 0 1 0" stroke-width="3"/>
+            </g>
+            <path d="M930 250 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z M240 190 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="#F2B33D"/>
+          </g>
+
+          <!-- floor -->
+          <rect y="452" width="1000" height="18" fill="#EAD6B2"/>
+          <path d="M0 452 H1000" stroke="#2B2340" stroke-width="3" opacity=".25"/>
+          <rect y="470" width="1000" height="90" fill="#E3BE8A"/>
+          <path d="M0 470 H1000" stroke="#2B2340" stroke-width="4"/>
+          <path d="M0 500 H1000 M0 532 H1000 M120 470 v30 M430 470 v30 M780 470 v30 M260 500 v32 M610 500 v32 M920 500 v32 M60 532 v28 M380 532 v28 M700 532 v28" stroke="#C99D66" stroke-width="2.5"/>
+
+          <!-- Bubbles -->
+          <g id="bubbles" class="bubbles" tabindex="0" role="button" aria-label="Poke Bubbles">
+            <ellipse id="bubbles-shadow" cx="0" cy="-1" rx="50" ry="9" fill="#2B2340" opacity=".16"/>
+            <g id="bubbles-body">
+              <g id="leg-l">
+                <g class="flame" opacity="0"><path d="M-37 0 q-2 14 14 32 q16 -18 14 -32 Z" fill="#F2B33D" class="line thin"/><path d="M-30 0 q0 9 7 18 q7 -9 7 -18 Z" fill="#E5553B"/></g>
+                <rect x="-28" y="-122" width="20" height="108" rx="10" class="skin"/>
+                <rect x="-29" y="-34" width="22" height="14" rx="4" fill="#FFFDF6" class="line thin"/>
+                <path d="M-42 0 Q-44 -22 -26 -22 H-10 Q-4 -22 -4 -12 V0 Z" fill="#E5553B" class="line"/>
+                <path d="M-39 -4 H-7" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g id="leg-r">
+                <g class="flame" opacity="0"><path d="M37 0 q2 14 -14 32 q-16 -18 -14 -32 Z" fill="#F2B33D" class="line thin"/><path d="M30 0 q0 9 -7 18 q-7 -9 -7 -18 Z" fill="#E5553B"/></g>
+                <rect x="8" y="-122" width="20" height="108" rx="10" class="skin"/>
+                <rect x="7" y="-34" width="22" height="14" rx="4" fill="#FFFDF6" class="line thin"/>
+                <path d="M42 0 Q44 -22 26 -22 H10 Q4 -22 4 -12 V0 Z" fill="#E5553B" class="line"/>
+                <path d="M39 -4 H7" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <!-- shorts and t-shirt -->
+              <path d="M-40 -136 H40 L45 -94 Q26 -88 5 -94 L0 -112 L-5 -94 Q-26 -88 -45 -94 Z" fill="#5B8FC9" class="line"/>
+              <path d="M-42 -126 C-46 -160 -46 -196 -28 -203 Q0 -210 28 -203 C46 -196 46 -160 42 -126 Q0 -116 -42 -126 Z" fill="#F2B33D" class="line"/>
+              <path d="M-14 -203 q14 10 28 0" stroke="#2B2340" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+              <!-- rocket print -->
+              <g stroke="#2B2340" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M-4 -146 q4 12 8 0 Z" fill="#E5553B"/>
+                <path d="M-8 -158 l-7 10 h7 Z M8 -158 l7 10 h-7 Z" fill="#E5553B"/>
+                <path d="M0 -184 q9 9 9 26 v10 h-18 v-10 q0 -17 9 -26 Z" fill="#FFFDF6"/>
+                <circle cx="0" cy="-164" r="4" fill="#9CC9E6"/>
+              </g>
+              <g id="arm-l">
+                <rect x="-46" y="-186" width="16" height="66" rx="8" class="skin"/>
+                <circle cx="-38" cy="-120" r="10" class="skin"/>
+                <rect x="-49" y="-204" width="22" height="32" rx="11" fill="#F2B33D" class="line"/>
+              </g>
+              <g id="bubbles-head">
+                <circle cx="-56" cy="-256" r="12" class="skin"/>
+                <circle cx="56" cy="-256" r="12" class="skin"/>
+                <circle cx="0" cy="-262" r="56" class="skin"/>
+                <!-- hair peeking out under the cap -->
+                <path d="M-54 -266 Q-54 -292 0 -292 Q54 -292 54 -266 q-9 8 -18 0 q-9 8 -18 0 q-9 8 -18 0 q-9 8 -18 0 q-9 8 -18 0 q-9 8 -18 0 Z" fill="#2A2433" class="line"/>
+                <path d="M-57 -274 Q-61 -256 -50 -244 Q-50 -260 -40 -268 Z M57 -274 Q61 -256 50 -244 Q50 -260 40 -268 Z" fill="#2A2433" class="line thin"/>
+                <g id="face">
+                  <ellipse cx="-34" cy="-232" rx="10" ry="6" fill="#F4A6A0" opacity=".7"/>
+                  <ellipse cx="34" cy="-232" rx="10" ry="6" fill="#F4A6A0" opacity=".7"/>
+                  <g fill="#C98A5E">
+                    <circle cx="-39" cy="-241" r="1.6"/><circle cx="-32" cy="-244" r="1.6"/><circle cx="-30" cy="-238" r="1.6"/>
+                    <circle cx="39" cy="-241" r="1.6"/><circle cx="32" cy="-244" r="1.6"/><circle cx="30" cy="-238" r="1.6"/>
+                  </g>
+                  <g transform="translate(-20 -250)"><g class="lid"><ellipse rx="7" ry="9" fill="#2B2340"/><circle cx="2.5" cy="-3.5" r="2.5" fill="#FFFDF6"/></g></g>
+                  <g transform="translate(20 -250)"><g class="lid"><ellipse rx="7" ry="9" fill="#2B2340"/><circle cx="2.5" cy="-3.5" r="2.5" fill="#FFFDF6"/></g></g>
+                  <path d="M-4 -239 Q0 -235 4 -239" stroke="#2B2340" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path id="mouth" d="M-13 -228 Q0 -215 13 -228" stroke="#2B2340" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- grin teeth -->
+                  <path id="teeth" d="M-11 -229 h21 v4 h-21 Z" fill="#FFFDF6" opacity="0"/>
+                </g>
+                <!-- baseball cap with a NASA-style patch -->
+                <path d="M-58 -270 C-62 -336 62 -336 58 -270 Q0 -284 -58 -270 Z" fill="#2F5DA8" class="line"/>
+                <path d="M-24 -314 Q-30 -296 -32 -278 M24 -314 Q30 -296 32 -278" stroke="#FBF3E4" stroke-width="2.5" opacity=".35" fill="none"/>
+                <circle cx="0" cy="-320" r="5" fill="#2F5DA8" class="line thin"/>
+                <path d="M-46 -272 Q0 -286 46 -272 Q50 -262 0 -260 Q-50 -262 -46 -272 Z" fill="#1F3F78" class="line"/>
+                <g transform="translate(0 -298)">
+                  <circle r="14" fill="#0B3D91" stroke="#FFFDF6" stroke-width="2"/>
+                  <path d="M-13 3 Q-2 -9 13 -6 L10 -3 Q-1 -5 -11 6 Z" fill="#E5553B"/>
+                  <circle cx="-7" cy="-7" r=".9" fill="#FFFDF6"/><circle cx="6" cy="7" r=".9" fill="#FFFDF6"/><circle cx="8" cy="-8" r=".7" fill="#FFFDF6"/>
+                  <text y="3" class="nasa">NASA</text>
+                </g>
+                <!-- headphones, shown during music time -->
+                <g id="headphones" opacity="0">
+                  <path d="M-64 -262 C-68 -350 68 -350 64 -262" stroke="#2B2340" stroke-width="10" fill="none" stroke-linecap="round"/>
+                  <path d="M-64 -262 C-68 -350 68 -350 64 -262" stroke="#E5553B" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <rect x="-78" y="-284" width="20" height="42" rx="9" fill="#E5553B" class="line"/>
+                  <rect x="58" y="-284" width="20" height="42" rx="9" fill="#E5553B" class="line"/>
+                  <rect x="-64" y="-278" width="8" height="30" rx="4" fill="#2B2340"/>
+                  <rect x="56" y="-278" width="8" height="30" rx="4" fill="#2B2340"/>
+                </g>
+                <!-- space helmet, shown while flying -->
+                <g id="helmet" opacity="0">
+                  <circle cx="0" cy="-268" r="76" fill="#9CC9E6" fill-opacity=".22" stroke="#2B2340" stroke-width="3.5"/>
+                  <path d="M-52 -300 a62 62 0 0 1 32 -34" stroke="#FFFDF6" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+                </g>
+              </g>
+              <!-- drawn over the head so snacks reach the mouth -->
+              <g id="arm-r">
+                <rect x="30" y="-186" width="16" height="66" rx="8" class="skin"/>
+                <g id="wand" opacity="0">
+                  <path d="M36 -118 L24 -93" stroke="#2A9D8F" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="20" cy="-84" r="10" fill="#9CC9E6" fill-opacity=".35" stroke="#2A9D8F" stroke-width="4"/>
+                </g>
+                <circle cx="38" cy="-120" r="10" class="skin"/>
+                <g id="cookie" opacity="0" mask="url(#bites)">
+                  <circle cx="34" cy="-132" r="12" fill="#D9A452" class="line thin"/>
+                  <circle cx="30" cy="-136" r="2" fill="#2B2340"/><circle cx="39" cy="-131" r="2" fill="#2B2340"/><circle cx="32" cy="-126" r="1.6" fill="#2B2340"/>
+                </g>
+                <rect x="27" y="-204" width="22" height="32" rx="11" fill="#F2B33D" class="line"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- toy laptop (we see the back of the lid) -->
+          <g id="laptop">
+            <rect id="laptop-glow" x="696" y="300" width="168" height="120" rx="30" fill="#FFE9A8" filter="url(#soft)" opacity="0"/>
+            <rect x="712" y="324" width="136" height="92" rx="12" fill="#BFD9EC" class="line thick"/>
+            <circle cx="744" cy="352" r="15" fill="#F2B33D" class="line thin"/>
+            <text x="744" y="357" class="sticker">JS</text>
+            <g transform="rotate(8 806 352)">
+              <rect x="784" y="340" width="44" height="24" rx="6" fill="#2A9D8F" class="line thin"/>
+              <text x="806" y="357" class="sticker-code">&lt;/&gt;</text>
+            </g>
+            <path d="M812 390 c-6 -8 -16 -2 -10 6 l10 10 10 -10 c6 -8 -4 -14 -10 -6Z" fill="#E5553B" class="line thin"/>
+            <circle cx="752" cy="396" r="6" fill="#F4A6A0" class="line thin"/>
+            <rect x="704" y="412" width="152" height="11" rx="5" fill="#8FB3CC" class="line"/>
+            <rect x="718" y="421" width="124" height="52" rx="10" fill="#E5553B" class="line thick"/>
+            <text x="780" y="458" class="block-letter">{ }</text>
+          </g>
+
+          <rect id="nap-shade" width="1000" height="560" fill="#2B2340" pointer-events="none"/>
+          <!-- night-time moon, shown while napping -->
+          <g id="moon" class="moon" filter="url(#crayon)" pointer-events="none">
+            <path d="M720 70 a46 46 0 1 0 50 64 a38 38 0 1 1 -50 -64 Z" fill="#F2B33D" stroke="#2B2340" stroke-width="3"/>
+            <path d="M640 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z M860 110 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z M470 60 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="#FBF3E4"/>
+          </g>
+
+
+          <g id="particles" pointer-events="none"></g>
+
+          <g id="speech" pointer-events="none">
+            <g class="pop">
+              <path id="speech-tail" d="M14 -4 L-6 18 L36 -4 Z" fill="#FFFDF6" class="line"/>
+              <rect id="speech-box" x="0" y="-46" width="120" height="46" rx="18" fill="#FFFDF6" class="line"/>
+              <rect id="speech-patch" x="17" y="-5" width="17" height="7" fill="#FFFDF6"/>
+              <text id="speech-text" x="60" y="-15" class="speech-text">hi!</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <aside class="editor" aria-label="Bubbles' code editor">
+        <div class="editor-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="file">rocket.js</span>
+          <span class="status" id="status">waking up</span>
+        </div>
+        <div class="code" id="code"></div>
+        <p class="editor-foot">auto-saved to the fridge door</p>
+      </aside>
+    </section>
+
+    <nav class="controls reveal" style="--d:.4s" aria-label="Play with Bubbles">
+      <button type="button" data-action="launch" class="b-tomato">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2.5 4 6 4 10v4H8v-4c0-4 1-7.5 4-10z"/><path d="M8 13l-3 4h3M16 13l3 4h-3M10 19.5c.5 1.5 3.5 1.5 4 0"/><circle cx="12" cy="9" r="1.5"/></svg>
+        blast off
+      </button>
+      <button type="button" data-action="type" class="b-sky">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>
+        laptop time
+      </button>
+      <button type="button" data-action="music" class="b-plum">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>
+        music time
+      </button>
+      <button type="button" data-action="snack" class="b-mustard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="10" r=".8"/><circle cx="11" cy="15" r=".8"/></svg>
+        snack time
+      </button>
+      <button type="button" data-action="blow" class="b-pink">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="17" cy="7" r="3"/><circle cx="18.5" cy="15.5" r="1.5"/></svg>
+        blow bubbles
+      </button>
+      <button type="button" data-action="dance" class="b-teal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        dance party
+      </button>
+      <button type="button" data-action="nap" class="b-ink" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <span class="nap-label">bedtime</span>
+      </button>
+    </nav>
+
+    <p class="hint reveal" style="--d:.5s">
+      <span><kbd>any key</kbd> Bubbles types it (with sound effects)</span>
+      <span><kbd>click Bubbles</kbd> watch this!</span>
+      <span><kbd>click the floor</kbd> skip over there</span>
+    </p>
+
+    <section class="gitlog reveal" style="--d:.6s" aria-labelledby="log-title">
+      <h2 id="log-title">git log <em>--age=5</em></h2>
+      <ol>
+        <li><code>e1c88aa</code><span>feat: tied own shoes (bunny ears)</span><time>3 min ago</time></li>
+        <li><code>0d4e5b2</code><span>feat: rocket boots (fire is pretend)</span><time>yesterday</time></li>
+        <li><code>77b02d4</code><span>fix: moon is not made of cheese (checked)</span><time>2 days ago</time></li>
+        <li><code>a3f9c1e</code><span>add space helmet to dependencies</span><time>last tuesday</time></li>
+        <li><code>5c61f07</code><span>rename every planet to "pluto"</span><time>last tuesday</time></li>
+        <li><code>b93a71f</code><span>initial commit (first word: "why")</span><time>5y 6m ago</time></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Plain HTML, a hand-drawn SVG and a few hundred lines of JavaScript. No kindergartners were given push access or launch codes. They asked. A lot.</p>
+  </footer>
+
+  <noscript><p class="noscript">Bubbles needs JavaScript to wiggle. Turn it on and Bubbles gets moving.</p></noscript>
+</body>
+</html>
