@@ -9,7 +9,7 @@ Bubbles is a hand-drawn SVG character animated with plain JavaScript. Bubbles sk
 - **Any key**: Bubbles runs to the laptop and types what you press.
 - **Click Bubbles**: Bubbles jumps.
 - **Click the floor**: Bubbles skips there.
-- **Buttons**: blast off, laptop time, music time, snack time, blow bubbles, dance party, bedtime.
+- **Buttons**: blast off, laptop time, music time, blow bubbles, dance party, bedtime.
 
 Motion is reduced automatically for visitors with `prefers-reduced-motion` set.
 
