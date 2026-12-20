@@ -143,8 +143,13 @@ main {
 .playroom {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas: "stage editor" "controls controls";
   align-items: start;
 }
+
+.stage { grid-area: stage; }
+.editor { grid-area: editor; }
+.controls { grid-area: controls; }
 
 .stage {
   position: relative;
@@ -434,8 +439,10 @@ footer p { margin: 0; }
 @media (max-width: 1020px) {
   .top { grid-template-columns: 1fr; }
   .stats { justify-content: start; }
-  .playroom { grid-template-columns: 1fr; }
-  .editor { margin: -18px 1rem 0 auto; width: min(100%, 440px); }
+  /* phones: buttons right under the stage so taps have visible results */
+  .playroom { grid-template-columns: 1fr; grid-template-areas: "stage" "controls" "editor"; }
+  .controls { margin-top: 1.4rem; }
+  .editor { margin: 1.6rem 1rem 0 auto; width: min(100%, 440px); }
 }
 
 @media (max-width: 640px) {
@@ -443,9 +450,10 @@ footer p { margin: 0; }
   .stats div { padding: .55rem .6rem .5rem; }
   .stats dd { font-size: 1.5rem; }
   .stage { border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); }
-  .editor { margin: -12px .25rem 0; width: auto; }
-  .controls { gap: .6rem; }
-  .controls button { font-size: .98rem; padding: .7rem .9rem .7rem .8rem; }
+  .editor { margin: 1.4rem .25rem 0; width: auto; }
+  .controls { gap: .5rem; margin-top: 1rem; }
+  .controls button { font-size: .9rem; padding: .55rem .7rem .55rem .6rem; gap: .4rem; }
+  .controls button svg { width: 1.05rem; height: 1.05rem; }
   .gitlog { grid-template-columns: 1fr; margin-top: 3.5rem; }
   .gitlog li { grid-template-columns: 1fr auto; gap: .2rem 1rem; }
   .gitlog li span { grid-column: 1 / -1; grid-row: 2; }

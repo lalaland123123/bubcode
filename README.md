@@ -1,6 +1,6 @@
 # bubbles.js
 
-A single static web page about Bubbles: a five-and-a-half-year-old in a NASA cap who writes JavaScript on a toy laptop.
+A single static web page about Bubbles: an almost-six-year-old in a NASA cap who writes block code in the laptop.
 
 Bubbles is a hand-drawn SVG character animated with plain JavaScript. Bubbles skips around the playroom, has freeze-dance parties, puts on a space helmet and flies around in rocket boots, blows soap bubbles that float up and pop, eats cookies (bite by bite) and goes to bed. A live editor beside the playroom fills up with "kindergarten code" as Bubbles types.
 

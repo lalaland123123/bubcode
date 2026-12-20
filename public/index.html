@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bub.js — a five-year-old astronaut-in-training who codes</title>
-  <meta name="description" content="Meet Bubbles: five and a half years old, wears a NASA cap, and writes JavaScript on a toy laptop between rocket launches and bubble breaks.">
+  <meta name="description" content="Meet Bubbles, almost six years old, who writes block code in the laptop between rocket launches and bubble breaks.">
   <meta name="theme-color" content="#FBF3E4">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
     <div class="brand reveal">
       <p class="eyebrow">junior developer &middot; future astronaut</p>
       <h1>bub<span>.js</span></h1>
-      <p class="lede">Five and a half years old (the half is important). NASA cap. Bubbles skips around the playroom, blasts off in rocket boots, asks &ldquo;how far is the moon?&rdquo; about once a minute, and writes real-ish programs on a toy laptop. Some of them actually run.</p>
+      <p class="lede">Almost six years old (Almost is important). Bubbles skips around the playroom, blasts off in rocket boots, asks &ldquo;how far is the moon?&rdquo; about once a minute, and writes real-ish programs on a toy laptop. Some of them actually run.</p>
     </div>
     <dl class="stats reveal" style="--d:.15s">
       <div><dt>lines shipped</dt><dd id="stat-lines">1024</dd></div>
@@ -260,6 +260,37 @@
         </svg>
       </div>
 
+      <nav class="controls" aria-label="Play with Bubbles">
+        <button type="button" data-action="launch" class="b-tomato">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2.5 4 6 4 10v4H8v-4c0-4 1-7.5 4-10z"/><path d="M8 13l-3 4h3M16 13l3 4h-3M10 19.5c.5 1.5 3.5 1.5 4 0"/><circle cx="12" cy="9" r="1.5"/></svg>
+          blast off
+        </button>
+        <button type="button" data-action="type" class="b-sky">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>
+          laptop time
+        </button>
+        <button type="button" data-action="music" class="b-plum">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>
+          music time
+        </button>
+        <button type="button" data-action="snack" class="b-mustard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="10" r=".8"/><circle cx="11" cy="15" r=".8"/></svg>
+          snack time
+        </button>
+        <button type="button" data-action="blow" class="b-pink">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="17" cy="7" r="3"/><circle cx="18.5" cy="15.5" r="1.5"/></svg>
+          blow bubbles
+        </button>
+        <button type="button" data-action="dance" class="b-teal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+          dance party
+        </button>
+        <button type="button" data-action="nap" class="b-ink" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+          <span class="nap-label">bedtime</span>
+        </button>
+      </nav>
+
       <aside class="editor" aria-label="Bubbles' code editor">
         <div class="editor-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -270,37 +301,6 @@
         <p class="editor-foot">auto-saved to the fridge door</p>
       </aside>
     </section>
-
-    <nav class="controls reveal" style="--d:.4s" aria-label="Play with Bubbles">
-      <button type="button" data-action="launch" class="b-tomato">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2.5 4 6 4 10v4H8v-4c0-4 1-7.5 4-10z"/><path d="M8 13l-3 4h3M16 13l3 4h-3M10 19.5c.5 1.5 3.5 1.5 4 0"/><circle cx="12" cy="9" r="1.5"/></svg>
-        blast off
-      </button>
-      <button type="button" data-action="type" class="b-sky">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>
-        laptop time
-      </button>
-      <button type="button" data-action="music" class="b-plum">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>
-        music time
-      </button>
-      <button type="button" data-action="snack" class="b-mustard">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="10" r=".8"/><circle cx="11" cy="15" r=".8"/></svg>
-        snack time
-      </button>
-      <button type="button" data-action="blow" class="b-pink">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="17" cy="7" r="3"/><circle cx="18.5" cy="15.5" r="1.5"/></svg>
-        blow bubbles
-      </button>
-      <button type="button" data-action="dance" class="b-teal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-        dance party
-      </button>
-      <button type="button" data-action="nap" class="b-ink" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-        <span class="nap-label">bedtime</span>
-      </button>
-    </nav>
 
     <p class="hint reveal" style="--d:.5s">
       <span><kbd>any key</kbd> Bubbles types it (with sound effects)</span>

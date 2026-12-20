@@ -33,7 +33,7 @@
   const NOTES = ['♪', '♫', '♪', 'la', 'bop'];
 
   const LINES = [
-    'const age = 5.5; // the .5 matters',
+    'const age = 5.99; // almost 6!',
     'if (bedtime) { negotiate(); }',
     'for (let i = 1; i <= 100; i++) count(i);',
     'function knockKnock() {',
@@ -395,10 +395,10 @@
   const MAX_ROWS = 13;
   const MAX_COLS = 34;
   const rows = [
-    '// bub.js v5.5 (and a half)',
+    '// bub.js v5.99 (almost 6)',
     'import { rocket } from "space";',
     '',
-    'const age = 5.5;',
+    'const age = 5.99;',
     'function why() {',
     '  return why(); // forever',
     '}',
