@@ -88,8 +88,8 @@
   };
 
   const MOUTHS = {
-    smile: ['M-13 -228 Q0 -215 13 -228', 'none'],
-    grin: ['M-14 -230 Q0 -204 14 -230 Z', '#B8402F'],
+    smile: ['M-15 -231 Q0 -211 15 -231 Z', '#8E2F24'],
+    grin: ['M-17 -232 Q0 -202 17 -232 Z', '#8E2F24'],
     o: ['M-6 -224 a6 7 0 1 0 12 0 a6 7 0 1 0 -12 0 Z', '#B8402F'],
     flat: ['M-7 -226 Q0 -223 7 -226', 'none'],
   };
@@ -764,7 +764,7 @@
       bubbles.mouth = mouth;
       el.mouth.setAttribute('d', MOUTHS[mouth][0]);
       el.mouth.setAttribute('fill', MOUTHS[mouth][1]);
-      el.teeth.setAttribute('opacity', mouth === 'grin' ? 1 : 0);
+      el.teeth.setAttribute('opacity', mouth === 'smile' || mouth === 'grin' ? 1 : 0);
     }
     if (el.speech.classList.contains('show')) drawSpeech();
   }

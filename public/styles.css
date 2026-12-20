@@ -175,11 +175,10 @@ main {
 .scene .twinkle { animation: twinkle 2.6s ease-in-out infinite; }
 
 @keyframes twinkle { 50% { opacity: .2; } }
-.scene .skin { fill: #F6CBA8; stroke: var(--ink); stroke-width: 3.5; }
+.scene .skin { fill: #D9A47B; stroke: var(--ink); stroke-width: 3.5; }
 .scene .line { stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }
 .scene .line.thin { stroke-width: 3; }
 .scene .line.thick { stroke-width: 4; }
-.scene .nasa { font: 900 7.5px var(--display); fill: var(--cream); text-anchor: middle; letter-spacing: .02em; }
 .scene .sticker { font: 800 14px var(--display); fill: var(--ink); text-anchor: middle; }
 .scene .sticker-code { font: 500 14px var(--mono); fill: var(--cream); text-anchor: middle; }
 .scene .block-letter { font: 900 30px var(--display); fill: var(--cream); text-anchor: middle; }
