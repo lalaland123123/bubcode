@@ -426,7 +426,7 @@
   const MAX_ROWS = 13;
   const MAX_COLS = 34;
   const rows = [
-    '// bub.js v5.99 (almost 6)',
+    '// bubcode v5.99 (almost 6)',
     'import { rocket } from "space";',
     '',
     'const age = 5.99;',
