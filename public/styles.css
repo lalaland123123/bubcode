@@ -172,6 +172,7 @@ main {
 
 .scene .doodle { font: 800 42px var(--display); fill: var(--tomato); opacity: .88; }
 .scene .doodle-sm { font: 700 20px var(--display); fill: #C9C1E0; }
+.scene .rider-far { filter: brightness(.8); }
 .scene .twinkle { animation: twinkle 2.6s ease-in-out infinite; }
 
 @keyframes twinkle { 50% { opacity: .2; } }

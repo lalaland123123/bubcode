@@ -65,6 +65,7 @@
     type: ['look what I made!', 'I did it!', 'I did it all by myself', 'tap tap tap', 'big kid code'],
     bop: ['dance!', 'freeze dance!', 'la la la'],
     music: ['music time!', 'turn it up!'],
+    bike: ['bike time!', 'look, no training wheels!', 'ding ding!'],
     snack: ['nom nom', 'crunchy!', 'can I have another?'],
     fly: ['3, 2, 1, blast off!', 'to the moon!', 'I\'m an astronaut!', 'I did it! I\'m flying!'],
     land: ['the eagle has landed', 'again! again!', 'I did it!'],
@@ -82,6 +83,7 @@
     jump: 'airborne',
     nap: 'bedtime (do not deploy)',
     music: 'jamming',
+    bike: 'biking',
     snack: 'snack time',
     blow: 'blowing bubbles',
     fly: 'in orbit',
@@ -114,6 +116,14 @@
     bites: [...document.querySelectorAll('#bites .bite')],
     helmet: $('#helmet'),
     headphones: $('#headphones'),
+    bike: $('#bike'),
+    wheels: [...document.querySelectorAll('#bike .wheel')],
+    crank: $('#crank'),
+    rider: $('#rider'),
+    rlegs: ['#rleg-near', '#rleg-far'].map((id) => {
+      const g = $(id);
+      return { thigh: $('.thigh', g), shin: $('.shin', g), shoe: $('.shoe', g) };
+    }),
     flames: [...document.querySelectorAll('.flame')],
     wand: $('#wand'),
     glow: $('#laptop-glow'),
@@ -152,6 +162,8 @@
     after: null,
     intent: null,
     walk: 0,
+    ride: [],
+    wheelA: 0,
     squash: 0,
     blinkT: 2.5,
     glow: 0,
@@ -243,6 +255,16 @@
     setState('snack', { dur: 2.2 });
   }
 
+  function bike() {
+    if (bubbles.state === 'nap') wake(true);
+    // a lap: far side of the room, across to the other side, then back to the middle
+    const far = bubbles.x < 500 ? MAX_X - 30 : MIN_X + 30;
+    const near = far > 500 ? MIN_X + 30 : MAX_X - 30;
+    setState('bike', { dur: 14 });
+    bubbles.ride = [far, near, 500];
+    say(pick(SAY.bike));
+  }
+
   function music() {
     if (bubbles.state === 'nap') wake(true);
     setState('music', { dur: 6 });
@@ -273,6 +295,8 @@
       blow(rand(2.5, 4));
     } else if (r < 0.88) {
       launch();
+    } else if (r < 0.94) {
+      bike();
     } else {
       jump();
     }
@@ -319,6 +343,13 @@
     if (o.color) n.setAttribute('fill', o.color);
     el.particles.append(n);
     parts.push({ n, x, y, vx: o.vx || 0, vy: o.vy || 0, g: o.g ?? 900, life: o.life || 1.2, max: o.life || 1.2, rot: 0, vr: o.spin || 0 });
+    trimParticles();
+  }
+
+  function spawnDust(x, y) {
+    const n = svgEl('circle', { r: rand(3, 6), fill: '#EAD6B2', opacity: 0.8 });
+    el.particles.append(n);
+    parts.push({ n, x, y, vx: rand(-40, 40), vy: rand(-60, -20), g: 60, life: 0.6, max: 0.6, rot: 0, vr: 0 });
     trimParticles();
   }
 
@@ -494,6 +525,7 @@
     let bites = 0;
     let flying = false;
     let headphones = false;
+    let biking = false;
     let eyesShut = false;
 
     switch (bubbles.state) {
@@ -572,6 +604,29 @@
           });
         }
         if (st > bubbles.dur) setState('idle', { dur: rand(1, 2) });
+        break;
+      }
+      case 'bike': {
+        const target = bubbles.ride[0];
+        if (target == null || st > bubbles.dur) {
+          setState('idle', { dur: rand(1, 2) });
+          break;
+        }
+        const dx = target - bubbles.x;
+        if (Math.abs(dx) < 4) {
+          bubbles.ride.shift();
+          break;
+        }
+        bubbles.dir = Math.sign(dx);
+        const step = Math.min(Math.abs(dx), 260 * (REDUCED ? 0.6 : 1) * dt);
+        bubbles.x += bubbles.dir * step;
+        bubbles.wheelA += step / (32 * SIZE) * 180 / Math.PI;
+        biking = true;
+        bubbles.fxT -= dt;
+        if (bubbles.fxT <= 0) {
+          bubbles.fxT = REDUCED ? 0.4 : 0.12;
+          spawnDust(bubbles.x - bubbles.dir * 62 * SIZE, FLOOR - 4);
+        }
         break;
       }
       case 'music': {
@@ -730,10 +785,32 @@
       if (bubbles.sayT <= 0) el.speech.classList.remove('show');
     }
 
-    draw(eye, mouth, cookie, wand, bites, flying, headphones);
+    draw(eye, mouth, cookie, wand, bites, flying, headphones, biking);
   }
 
-  function draw(eye, mouth, cookie, wand, bites, flying, headphones) {
+  // two-bone leg: hip on the seat, foot on a pedal; knee bends forward
+  const HIP = [-14, -108];
+  const KNEE_LOCAL = -64;
+  const ANKLE_LOCAL = -18;
+  const THIGH = KNEE_LOCAL - HIP[1];
+  const SHIN = ANKLE_LOCAL - KNEE_LOCAL;
+  const CRANK_R = 20;
+  function poseRiderLeg(leg, fx, fy, tilt) {
+    const vx = fx - HIP[0];
+    const vy = fy - HIP[1];
+    const d = clamp(Math.hypot(vx, vy), Math.abs(THIGH - SHIN) + 0.1, THIGH + SHIN - 0.1);
+    const bend = Math.acos((THIGH * THIGH + d * d - SHIN * SHIN) / (2 * THIGH * d));
+    const thighA = Math.atan2(vy, vx) - bend;
+    const kx = HIP[0] + THIGH * Math.cos(thighA);
+    const ky = HIP[1] + THIGH * Math.sin(thighA);
+    const shinA = Math.atan2(fy - ky, fx - kx);
+    const deg = 180 / Math.PI;
+    leg.thigh.setAttribute('transform', `rotate(${(thighA * deg - 90).toFixed(1)} ${HIP[0]} ${HIP[1]})`);
+    leg.shin.setAttribute('transform', `rotate(${((shinA - thighA) * deg).toFixed(1)} ${HIP[0]} ${KNEE_LOCAL})`);
+    leg.shoe.setAttribute('transform', `rotate(${(90 - shinA * deg + tilt).toFixed(1)} ${HIP[0]} ${ANKLE_LOCAL})`);
+  }
+
+  function draw(eye, mouth, cookie, wand, bites, flying, headphones, biking) {
     const sq = bubbles.squash * AMP;
     const sx = pose.sx * (1 + 0.1 * sq);
     const sy = pose.sy * (1 - 0.14 * sq);
@@ -756,6 +833,22 @@
     }
     el.helmet.setAttribute('opacity', flying ? 1 : 0);
     el.headphones.setAttribute('opacity', headphones ? 1 : 0);
+    el.bike.setAttribute('opacity', biking ? 1 : 0);
+    if (biking) {
+      el.bike.setAttribute('transform', `scale(${bubbles.dir} 1)`);
+      const a = bubbles.wheelA.toFixed(1);
+      el.wheels.forEach((w) => w.setAttribute('transform', `rotate(${a} ${w.dataset.cx} -34)`));
+      const crankA = bubbles.wheelA * 0.8;
+      el.crank.setAttribute('transform', `rotate(${crankA.toFixed(1)} 0 -36)`);
+      const c = crankA * Math.PI / 180;
+      const sx = CRANK_R * Math.sin(c);
+      const sy = CRANK_R * Math.cos(c);
+      // toes dip as each foot pushes forward and down
+      poseRiderLeg(el.rlegs[0], sx, -36 - sy, 10 * Math.sin(c));
+      poseRiderLeg(el.rlegs[1], -sx, -36 + sy, -10 * Math.sin(c));
+      el.rider.setAttribute('transform', `translate(0 ${(-1.5 * Math.abs(Math.sin(c))).toFixed(2)})`);
+    }
+    el.body.setAttribute('opacity', biking ? 0 : 1);
     for (const f of el.flames) {
       f.setAttribute('opacity', flying ? 1 : 0);
       if (flying) f.setAttribute('transform', `scale(1 ${rand(0.7, 1.25).toFixed(2)})`);
@@ -832,6 +925,9 @@
     switch (btn.dataset.action) {
       case 'launch':
         launch();
+        break;
+      case 'bike':
+        bike();
         break;
       case 'type':
         if (bubbles.state === 'nap') wake(true);

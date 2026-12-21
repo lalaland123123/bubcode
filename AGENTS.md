@@ -10,7 +10,7 @@ A single-page static site (`public/`) with no build step. GitHub Pages publishes
 - `public/favicon.svg`: the NASA cap.
 
 ## How the animation works
-- **State machine**: `bubbles.state` is one of `idle | skip | type | bop | jump | nap | snack | blow | fly | music`. Change it with `setState(name, { dur, target, fast, after, intent })`. `after` runs when a skip reaches its target, and `goType()` uses it to walk to the laptop before typing.
+- **State machine**: `bubbles.state` is one of `idle | skip | type | bop | jump | nap | snack | blow | fly | music | bike`. Change it with `setState(name, { dur, target, fast, after, intent })`. `after` runs when a skip reaches its target, and `goType()` uses it to walk to the laptop before typing.
 - **Pose**: each frame, `update()` sets target values in `want` (bob, lean, squash, arm angles, leg lifts, head tilt, face offset). These are eased into `pose`, then `draw()` writes SVG `transform` attributes. Bubbles is drawn in local units and scaled by `SIZE`, so any scene-space offset from Bubbles (speech, crumbs, notes) must be multiplied by `SIZE`. The origin is between the feet. The neck pivot is at (0, -205), the shoulders at (±38, -192). `armRPoint()` maps a point on the right arm (e.g. the bubble wand) into scene coordinates.
 - **Arm angles**: a positive angle rotates clockwise. For the left arm that means outward. For the right arm, outward is negative.
 - **Flying**: `launch()` starts `fly`: take off, loop around the room on a sine, land. `airborne()` (jump or fly) blocks other actions. The helmet and boot flames are only shown while flying.

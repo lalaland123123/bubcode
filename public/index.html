@@ -127,6 +127,89 @@
           <!-- Bubbles -->
           <g id="bubbles" class="bubbles" tabindex="0" role="button" aria-label="Poke Bubbles">
             <ellipse id="bubbles-shadow" cx="0" cy="-1" rx="50" ry="9" fill="#2B2340" opacity=".16"/>
+            <!-- bicycle, shown during bike time; drawn behind Bubbles and flipped to face the riding direction -->
+            <g id="bike" opacity="0">
+              <g class="wheel" data-cx="-62">
+                <circle cx="-62" cy="-34" r="32" fill="#9CC9E6" fill-opacity=".15" stroke="#2B2340" stroke-width="6"/>
+                <path d="M-62 -64 V-4 M-92 -34 H-32 M-83 -55 L-41 -13 M-83 -13 L-41 -55" stroke="#2B2340" stroke-width="1.5" opacity=".6"/>
+              </g>
+              <g class="wheel" data-cx="62">
+                <circle cx="62" cy="-34" r="32" fill="#9CC9E6" fill-opacity=".15" stroke="#2B2340" stroke-width="6"/>
+                <path d="M62 -64 V-4 M32 -34 H92 M41 -55 L83 -13 M41 -13 L83 -55" stroke="#2B2340" stroke-width="1.5" opacity=".6"/>
+              </g>
+              <!-- side-view rider, pedalling: legs are posed every frame so the feet stay on the pedals -->
+              <g class="rleg rider-far" id="rleg-far">
+                <g class="thigh">
+                  <rect x="-24" y="-110" width="20" height="50" rx="10" class="skin"/>
+                  <rect x="-27" y="-114" width="26" height="28" rx="9" fill="#5B8FC9" class="line"/>
+                  <g class="shin">
+                    <rect x="-23" y="-68" width="18" height="50" rx="9" class="skin"/>
+                    <rect x="-24" y="-32" width="20" height="12" rx="4" fill="#FFFDF6" class="line thin"/>
+                    <g class="shoe">
+                      <path d="M-26 -12 Q-26 -26 -12 -26 H-2 Q12 -26 12 -14 V-10 H-26 Z" fill="#E5553B" class="line"/>
+                      <path d="M-24 -13 H10" stroke="#FFFDF6" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M-62 -34 L0 -36 L-14 -96 Z M0 -36 L46 -96 M-12 -92 L46 -96 M46 -98 L62 -34" stroke="#2B2340" stroke-width="9"/>
+                <path d="M-62 -34 L0 -36 L-14 -96 Z M0 -36 L46 -96 M-12 -92 L46 -96 M46 -98 L62 -34" stroke="#E5553B" stroke-width="5"/>
+                <path d="M46 -98 L50 -132 M40 -134 H62" stroke="#2B2340" stroke-width="5"/>
+              </g>
+              <ellipse cx="-16" cy="-102" rx="15" ry="5" fill="#2B2340"/>
+              <circle cx="-62" cy="-34" r="4" fill="#2B2340"/><circle cx="62" cy="-34" r="4" fill="#2B2340"/>
+              <g id="rider">
+                <!-- jacket, leaning forward from the seat -->
+                <path d="M-32 -100 Q-12 -92 4 -104 L28 -172 Q14 -192 -8 -188 Q-30 -150 -32 -100 Z" fill="#F2B33D" class="line"/>
+                <path d="M2 -106 L24 -170" stroke="#1F2A4A" stroke-width="6" stroke-linecap="round"/>
+                <path d="M-28 -128 Q-10 -124 10 -132 M-22 -154 Q-4 -150 18 -156" stroke="#2B2340" stroke-width="2" fill="none" opacity=".3" stroke-linecap="round"/>
+                <rect x="8" y="-194" width="16" height="10" rx="5" class="skin"/>
+                <!-- Bubbles' own head, facing the viewer and turned a little towards the ride; sits low so there is barely any neck -->
+                <g transform="translate(0 10)">
+                  <g transform="translate(24 -238) scale(.72) translate(0 262)">
+                    <ellipse cx="-58" cy="-254" rx="11" ry="15" class="skin"/>
+                    <ellipse cx="58" cy="-254" rx="11" ry="15" class="skin"/>
+                    <path d="M-60 -260 q-4 6 0 12 M60 -260 q4 6 0 12" stroke="#8A5534" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <circle cx="0" cy="-262" r="56" class="skin"/>
+                    <path d="M-58 -256 C-68 -292 -56 -318 -30 -328 q4 -12 16 -10 q8 -14 22 -6 q14 -6 20 6 q16 -2 16 14 C60 -310 66 -284 58 -256 q-6 -10 -12 -18 L38 -282 q-6 12 -14 10 q2 -10 -6 -14 q-6 14 -16 12 q2 -10 -6 -14 q-6 14 -16 12 q2 -10 -6 -12 q-8 12 -16 12 Q-50 -272 -50 -260 Z" fill="#2A2433" class="line"/>
+                    <path d="M-4 -338 q-4 -7 2 -10 q-1 6 7 8 Z M18 -339 q5 -8 14 -8 q-6 4 -5 9 Z" fill="#2A2433" class="line thin"/>
+                    <path d="M-36 -312 q10 -8 22 -6 M6 -326 q12 -4 24 4 M-48 -292 q6 -10 16 -14 M30 -306 q10 2 16 12" stroke="#5B5178" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <g transform="translate(6 0)">
+                      <ellipse cx="-34" cy="-232" rx="10" ry="6" fill="#D9776A" opacity=".35"/>
+                      <ellipse cx="34" cy="-232" rx="10" ry="6" fill="#D9776A" opacity=".35"/>
+                      <g transform="translate(-20 -250)"><ellipse rx="7" ry="7" fill="#2B1A14"/><circle cx="2.5" cy="-3" r="2.4" fill="#FFFDF6"/></g>
+                      <g transform="translate(20 -250)"><ellipse rx="7" ry="7" fill="#2B1A14"/><circle cx="2.5" cy="-3" r="2.4" fill="#FFFDF6"/></g>
+                      <path d="M-5 -239 Q0 -234 5 -239" stroke="#2B2340" stroke-width="3" fill="none" stroke-linecap="round"/>
+                      <path d="M-15 -231 Q0 -211 15 -231 Z" fill="#8E2F24" stroke="#2B2340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M-12 -230 h24 q-2 4 -6 5 h-12 q-4 -1 -6 -5 Z" fill="#FFFDF6"/>
+                    </g>
+                  </g>
+                </g>
+                <!-- arm to the handlebar -->
+                <path d="M6 -176 L44 -142" stroke="#2B2340" stroke-width="20" stroke-linecap="round"/>
+                <path d="M6 -176 L44 -142" stroke="#F2B33D" stroke-width="14" stroke-linecap="round"/>
+                <circle cx="50" cy="-136" r="8" class="skin"/>
+              </g>
+              <g class="rleg" id="rleg-near">
+                <g class="thigh">
+                  <rect x="-24" y="-110" width="20" height="50" rx="10" class="skin"/>
+                  <rect x="-27" y="-114" width="26" height="28" rx="9" fill="#5B8FC9" class="line"/>
+                  <g class="shin">
+                    <rect x="-23" y="-68" width="18" height="50" rx="9" class="skin"/>
+                    <rect x="-24" y="-32" width="20" height="12" rx="4" fill="#FFFDF6" class="line thin"/>
+                    <g class="shoe">
+                      <path d="M-26 -12 Q-26 -26 -12 -26 H-2 Q12 -26 12 -14 V-10 H-26 Z" fill="#E5553B" class="line"/>
+                      <path d="M-24 -13 H10" stroke="#FFFDF6" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <g id="crank">
+                <path d="M0 -56 V-16 M-7 -56 h14 M-7 -16 h14" stroke="#2B2340" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <circle cx="0" cy="-36" r="6" fill="#F2B33D" stroke="#2B2340" stroke-width="2.5"/>
+            </g>
             <g id="bubbles-body">
               <g id="leg-l">
                 <g class="flame" opacity="0"><path d="M-37 0 q-2 14 14 32 q16 -18 14 -32 Z" fill="#F2B33D" class="line thin"/><path d="M-30 0 q0 9 7 18 q7 -9 7 -18 Z" fill="#E5553B"/></g>
@@ -256,6 +339,10 @@
         <button type="button" data-action="launch" class="b-tomato">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2.5 4 6 4 10v4H8v-4c0-4 1-7.5 4-10z"/><path d="M8 13l-3 4h3M16 13l3 4h-3M10 19.5c.5 1.5 3.5 1.5 4 0"/><circle cx="12" cy="9" r="1.5"/></svg>
           blast off
+        </button>
+        <button type="button" data-action="bike" class="b-mustard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l4-7h6l3 7M9.5 9L12 16h-1M15 6h2l-1.5 3"/></svg>
+          bike time
         </button>
         <button type="button" data-action="type" class="b-sky">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>
