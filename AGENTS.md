@@ -8,6 +8,7 @@ A single-page static site (`public/`) with no build step. Cloudflare Workers ser
 - `public/styles.css`: all styling. Palette tokens are in `:root`. SVG text and stroke classes (`.skin`, `.line`, `.spark`, ...) are defined here too.
 - `public/bubbles.js`: the animation engine, wrapped in one IIFE.
 - `public/favicon.svg`: the NASA cap.
+- `public/og.png`: the 1200×630 link-preview image (Bubbles flying in the helmet), rendered from the scene in headless Chrome. Re-render it if the character's look changes; `index.html` references it by absolute URL in the `og:image` tag.
 
 ## How the animation works
 - **State machine**: `bubbles.state` is one of `idle | skip | type | bop | jump | nap | snack | blow | fly | music | bike`. Change it with `setState(name, { dur, target, fast, after, intent })`. `after` runs when a skip reaches its target, and `goType()` uses it to walk to the laptop before typing.
