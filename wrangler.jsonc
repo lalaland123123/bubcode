@@ -1,0 +1,12 @@
+{
+  "name": "bubcode",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "public"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}

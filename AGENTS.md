@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## What this is
-A single-page static site (`public/`) with no build step. GitHub Pages publishes `public/` as-is on every push to `main` (see `.github/workflows/pages.yml`), served at https://bubco.de. Asset paths are root-absolute (`/styles.css`), which only works at a domain root. Don't add a bundler or framework unless the user asks for one.
+A single-page static site (`public/`) with no build step. Cloudflare Workers serves `public/` as static assets, redeploying on every push to `main` (see `wrangler.jsonc`), at https://bubco.de. Asset paths are root-absolute (`/styles.css`), which only works at a domain root. Don't add a bundler or framework unless the user asks for one.
 
 ## Files
 - `public/index.html`: page markup and the whole SVG scene (wall, space doodles, Bubbles, laptop, nap shade, moon, particle and speech-bubble layers). SVG layer order sets the z-order: the laptop sits in front of Bubbles, and Bubbles' right arm is drawn over the head so the cookie reaches the mouth.

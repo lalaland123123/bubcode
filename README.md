@@ -18,7 +18,7 @@ Motion is reduced automatically for visitors with `prefers-reduced-motion` set.
 - Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies.
 - One inline SVG scene in `public/index.html`, animated by a single `requestAnimationFrame` loop in `public/bubbles.js`.
 - Fonts come from Google Fonts (Grandstander, Bricolage Grotesque, DM Mono).
-- Hosted on GitHub Pages at https://bubco.de. `.github/workflows/pages.yml` publishes the `public/` folder on every push to `main`.
+- Hosted on Cloudflare Workers at https://bubco.de. `wrangler.jsonc` serves the `public/` folder as static assets, and Cloudflare redeploys on every push to `main`.
 
 ## Run locally
 
