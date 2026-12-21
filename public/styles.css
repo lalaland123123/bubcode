@@ -195,6 +195,8 @@ main {
 .moon { opacity: 0; transition: opacity .8s ease; }
 .stage.is-napping #nap-shade { opacity: .5; }
 .stage.is-napping .moon { opacity: 1; }
+.wall-moon { transition: opacity .8s ease; }
+.stage.is-napping .wall-moon { opacity: 0; }
 
 #speech { opacity: 0; transition: opacity .18s; }
 #speech.show { opacity: 1; }

@@ -93,11 +93,6 @@
           <g filter="url(#crayon)">
             <text x="64" y="104" class="doodle" transform="rotate(-6 64 104)">helo, space!</text>
             <path d="M70 124 q60 -14 120 0 t120 -2" stroke="#E5553B" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
-            <g transform="translate(560 92)" stroke="#F2B33D" stroke-width="5" stroke-linecap="round" fill="none">
-              <circle r="30"/>
-              <path d="M0 -44 v-14 M0 44 v14 M-44 0 h-14 M44 0 h14 M31 31 l10 10 M-31 -31 l-10 -10 M31 -31 l10 -10 M-31 31 l-10 10"/>
-              <path d="M-10 -4 v2 M10 -4 v2 M-10 10 q10 8 20 0" stroke="#FFFDF6" stroke-width="3.5"/>
-            </g>
             <g transform="translate(380 200) rotate(-6)" stroke="#9CC9E6" stroke-width="3.5" fill="none" stroke-linecap="round">
               <path d="M-14 12 L-26 46 M14 12 L26 46" stroke="#F2B33D" stroke-dasharray="5 6" opacity=".7"/>
               <path d="M-4 -21 l-5 -9 M4 -21 l5 -9" stroke="#8FD3C7" stroke-width="3"/>
@@ -115,6 +110,14 @@
               <path d="M-8 -10 a5 5 0 1 0 1 0 M10 6 a3 3 0 1 0 1 0" stroke-width="3"/>
             </g>
             <path d="M930 250 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z M240 190 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z" fill="#F2B33D"/>
+          </g>
+          <!-- crescent moon, kept out of the crayon filter so its edges stay smooth; fades out at bedtime -->
+          <g class="wall-moon" transform="translate(560 92) rotate(-12)" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="-8" cy="2" r="44" fill="#FFE9A8" opacity=".22" filter="url(#soft)"/>
+            <path d="M-6 -46 a46 46 0 1 0 50 64 a38 38 0 1 1 -50 -64 Z" fill="#F2B33D" stroke="#FFE9A8" stroke-width="2.5"/>
+            <path d="M-14 -38 a40 40 0 0 0 -6 60" stroke="#FFF3C9" stroke-width="3" fill="none" opacity=".7"/>
+            <path d="M-32 -10 q5 4 10 0 M-34 10 q7 6 14 1" stroke="#2B2340" stroke-width="3" fill="none"/>
+            <circle cx="-38" cy="2" r="4" fill="#E5553B" opacity=".3"/>
           </g>
 
           <!-- floor -->
